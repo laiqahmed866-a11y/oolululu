@@ -1,0 +1,23 @@
+{
+  "name": "oolululu",
+  "version": "1.0.0",
+  "description": "oolululu - local code hosting app (repos, issues, pull requests)",
+  "author": "oolululu",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.oolululu.app",
+    "productName": "oolululu",
+    "artifactName": "oolululu.exe",
+    "files": ["main.js", "preload.js", "index.html", "app.js", "style.css"],
+    "extraResources": [{ "from": "mingit", "to": "git" }],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] }
+  }
+}
