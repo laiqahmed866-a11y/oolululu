@@ -1,16 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>oolululu</title>
-  <link rel="stylesheet" href="style.css">
-<base target="_blank">
-</head>
-<body>
-  <header class="top" id="hdr"></header>
-  <main id="main"></main>
-  <script src="app.js"></script>
-</body>
-</html>
+{
+  "name": "oolululu",
+  "version": "1.0.0",
+  "description": "oolululu - local code hosting app (repos, issues, pull requests)",
+  "author": "oolululu",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.oolululu.app",
+    "productName": "oolululu",
+    "artifactName": "oolululu.exe",
+    "files": ["main.js", "preload.js", "renderer/**/*"],
+    "extraResources": [{ "from": "mingit", "to": "git" }],
+    "win": { "target": [{ "target": "portable", "arch": ["x64"] }] }
+  }
+}
